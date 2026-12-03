@@ -1,0 +1,169 @@
+<!DOCTYPE html><html lang="az"><head><meta charset="utf-8"><title>Pulum</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#047857">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23047857'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3E%E2%82%BC%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f4f1ea;--cd:#fffdf9;--tx:#1c2a25;--mu:#6b7a74;--ac:#047857;--on:#fff;--ln:#e8e2d4;--ok:#15803d;--bd:#e11d48;--wn:#d97706;--gd:#f59e0b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a110f;--cd:#131d1a;--tx:#ecf3f0;--mu:#8fa39c;--ac:#34d399;--on:#04231a;--ln:#22302b;--ok:#4ade80;--bd:#fb7185;--wn:#fbbf24;--gd:#fbbf24;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0a110f;--cd:#131d1a;--tx:#ecf3f0;--mu:#8fa39c;--ac:#34d399;--on:#04231a;--ln:#22302b;--ok:#4ade80;--bd:#fb7185;--wn:#fbbf24;--gd:#fbbf24;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 100% 0,#34d39933,transparent 40%),radial-gradient(circle at 0 35%,#f59e0b1f,transparent 38%),var(--bg);background-attachment:fixed;color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:150px}
+#app{max-width:560px;margin:auto;padding:14px}h1{font-size:22px;margin:4px 0 12px;display:flex;align-items:center;gap:10px}h2{font-size:16px;margin:0 0 8px;border-left:4px solid var(--ac);padding-left:8px}
+.ic{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#047857,#34d399);color:#fff;box-shadow:0 4px 10px #04785755;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.c{background:var(--cd);border:1px solid var(--ln);border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:0 6px 18px #04785722}
+.big{font-size:28px;font-weight:700}.mu{color:var(--mu);font-size:13px}.in{color:var(--ok)}.ex{color:var(--bd)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.g3 div{font-size:12px;color:var(--mu)}.g3 b{display:block;font-size:15px;color:var(--tx)}
+.bar{height:8px;background:var(--ln);border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--gd))}.bar i.w{background:var(--wn)}.bar i.b{background:var(--bd)}
+.r{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln);gap:8px}.r:last-child{border:0}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;margin:4px 0}
+label{font-size:12px;color:var(--mu);display:block;margin-top:6px}
+.btn{display:block;width:100%;background:linear-gradient(135deg,var(--ac),#10b981);color:var(--on);border:0;border-radius:16px;box-shadow:0 4px 12px #04785744;padding:13px;font:600 16px inherit;margin-top:10px;cursor:pointer}.btn.s{background:transparent;color:var(--ac);border:1px solid var(--ac)}.btn.d{background:var(--bd);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{border:1px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:20px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}.chip.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+nav{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:540px;margin:auto;background:var(--cd);border:1px solid var(--ln);border-radius:24px;box-shadow:0 8px 24px #0003;display:flex;padding:4px;z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--mu);padding:9px 0;font:inherit;font-size:11px;cursor:pointer}nav button b{display:block;font-size:20px}nav button.on{color:var(--ac);background:var(--bg);border-radius:18px;font-weight:700}
+.fab{position:fixed;right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));background:linear-gradient(135deg,#fbbf24,#f97316);color:var(--on);border:0;border-radius:30px;padding:14px 20px;font:700 16px inherit;box-shadow:0 4px 14px #0004;z-index:6;cursor:pointer}
+#ov{position:fixed;inset:0;background:#0007;display:none;align-items:flex-end;justify-content:center;z-index:20}#sh{background:var(--cd);width:100%;max-width:560px;max-height:90%;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px 28px}
+#tt{position:fixed;left:50%;transform:translateX(-50%);bottom:130px;background:#222;color:#fff;padding:10px 16px;border-radius:12px;z-index:30;display:none;max-width:90%}
+.al{background:#d9770622;border:1px solid var(--wn);border-radius:12px;padding:10px;margin-bottom:8px;font-size:14px}.al.bad{background:#dc262622;border-color:var(--bd)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}.menu button{background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:18px 8px;color:var(--tx);font:600 15px inherit;cursor:pointer}.menu b{display:block;font-size:26px}
+#lk{position:fixed;inset:0;background:var(--bg);z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:30px}#lk input{max-width:240px;text-align:center;font-size:24px}
+.hero{background:linear-gradient(135deg,#064e3b,#047857 55%,#10b981);color:#fff;border:0;position:relative;overflow:hidden}.hero:after{content:'';position:absolute;right:-30px;top:-40px;width:130px;height:130px;border-radius:50%;background:#f59e0b55}.hero:before{content:'';position:absolute;right:50px;bottom:-50px;width:90px;height:90px;border-radius:50%;background:#fcd34d33}.hero .mu,.hero .g3 div{color:#ffffffcc}.hero .g3 b,.hero .in,.hero .ex{color:#fff}.hero>*{position:relative;z-index:1}.ci{width:38px;height:38px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
+@media print{nav,.fab,.btn{display:none!important}}
+</style></head><body>
+<div id="app"></div><button class="fab" onclick="txForm('ex')">+ Xərc</button>
+<nav id="nv"></nav><div id="ov" onclick="if(event.target==this)cl()"><div id="sh"></div></div><div id="tt"></div>
+<div id="lk"><div class="ic" style="width:64px;height:64px;font-size:34px">₼</div><h2>Pulum</h2><input id="lp" type="password" inputmode="numeric" placeholder="PIN" onkeydown="if(event.key=='Enter')ul()"><button class="btn" style="max-width:240px" onclick="ul()">Aç</button></div>
+<script>
+const $=s=>document.querySelector(s),K='pulum_v1',NM=['Yanvar','Fevral','Mart','Aprel','May','İyun','İyul','Avqust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
+const EC=['Yemək','Nəqliyyat','Əyləncə','Kommunal','Kredit','Abunə','Bələdiyyə','Sağlamlıq','Alış-veriş','Digər'],IC=['Maaş','Bonus','Digər gəlir'];
+let S,V='home',F={q:'',c:'',m:'',lo:'',hi:''},R={m:''},fc='Yemək',ftype='ex';
+const def=()=>({acc:[{id:'a1',n:'Nağd',c:'AZN',b:0},{id:'a2',n:'Kart',c:'AZN',b:0}],tx:[],rec:[],bud:{},debt:[],loan:[],goal:[],rem:[],set:{th:'auto',usd:1.7,pin:null}});
+function load(){try{S=JSON.parse(localStorage.getItem(K))||def()}catch(e){S=def()}}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9),num=v=>parseFloat(String(v).replace(',','.'))||0;
+const D=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},curK=()=>D().slice(0,7);
+const shK=(k,n)=>D(new Date(+k.slice(0,4),+k.slice(5,7)-1+n,1)).slice(0,7);
+const M=n=>(n<0?'−':'')+Math.abs(n).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₼';
+const rt=a=>a.c==='USD'?S.set.usd:1,acn=id=>(S.acc.find(a=>a.id===id)||{n:'?'}).n;
+const tm=k=>S.tx.filter(t=>t.d.startsWith(k)),sm=(a,ty)=>a.filter(t=>t.ty===ty).reduce((s,t)=>s+t.a,0);
+const spent=(c,k)=>tm(k).filter(t=>t.ty==='ex'&&t.c===c).reduce((s,t)=>s+t.a,0);
+function ap(t,s){const A=S.acc.find(a=>a.id===t.ac);if(t.ty==='tr'){const B=S.acc.find(a=>a.id===t.to);if(A)A.b-=s*t.a/rt(A);if(B)B.b+=s*t.a/rt(B)}else if(A)A.b+=(t.ty==='in'?1:-1)*s*t.a/rt(A)}
+function addT(t){t.id=uid();S.tx.push(t);ap(t,1)}
+function toast(m){const t=$('#tt');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2800)}
+function sheet(h){$('#sh').innerHTML=h;$('#ov').style.display='flex'}function cl(){$('#ov').style.display='none'}
+const sel=(id,o,v)=>`<select id="${id}">${o.map(x=>`<option value="${E(x[0])}" ${x[0]==v?'selected':''}>${E(x[1])}</option>`).join('')}</select>`;
+const accO=()=>S.acc.map(a=>[a.id,a.n]);
+function nextD(day){const n=new Date(),mk=(y,m)=>new Date(y,m,Math.min(day,new Date(y,m+1,0).getDate()));let d=mk(n.getFullYear(),n.getMonth());if(d<pd(D()))d=mk(n.getFullYear(),n.getMonth()+1);return d}
+function upc(days){const t0=pd(D()),e=new Date(t0);e.setDate(e.getDate()+days);const r=[];
+S.rec.filter(x=>x.ty==='ex').forEach(x=>r.push({n:x.t,a:x.a,d:nextD(x.day)}));
+S.loan.filter(l=>l.b>0).forEach(l=>r.push({n:'Kredit: '+l.n,a:l.m,d:nextD(l.day)}));
+S.debt.filter(x=>x.dir==='owe'&&x.due).forEach(x=>r.push({n:'Borc: '+x.w,a:x.a,d:pd(x.due)}));
+S.rem.forEach(x=>r.push({n:x.t,a:x.a||0,d:x.rp==='m'?nextD(pd(x.d).getDate()):pd(x.d)}));
+return r.filter(x=>x.d>=t0&&x.d<=e).sort((a,b)=>a.d-b.d)}
+const dl=d=>{const n=Math.round((d-pd(D()))/864e5);return n==0?'bu gün':n==1?'sabah':n+' gün'};
+function runRec(){const tk=D(),ck=tk.slice(0,7);S.rec.forEach(r=>{let k=r.last,g=0;while(k<ck&&g++<36){const n=shK(k,1),L=new Date(+n.slice(0,4),+n.slice(5,7),0).getDate(),dd=n+'-'+String(Math.min(r.day,L)).padStart(2,'0');if(dd<=tk){addT({ty:r.ty,a:r.a,c:r.c,d:dd,nt:r.t+' (avto)',ac:r.ac});k=n;r.last=n}else break}});save()}
+function warns(){const k=curK();return Object.keys(S.bud).filter(c=>S.bud[c]>0).map(c=>({c,p:spent(c,k)/S.bud[c]})).filter(x=>x.p>=.8)}
+function chk(c){const l=S.bud[c];if(!l)return;const p=spent(c,curK())/l;if(p>=1)toast('⚠️ '+c+' limiti aşıldı!');else if(p>=.8)toast('⚠️ '+c+': limitin '+Math.round(p*100)+'%-i istifadə olunub')}
+function net(){return S.acc.reduce((s,a)=>s+a.b*rt(a),0)+S.debt.filter(d=>d.dir==='due').reduce((s,d)=>s+d.a,0)-S.debt.filter(d=>d.dir==='owe').reduce((s,d)=>s+d.a,0)-S.loan.reduce((s,l)=>s+l.b,0)}
+const bar=(p)=>`<div class="bar"><i class="${p>=1?'b':p>=.8?'w':''}" style="width:${Math.min(100,p*100)}%"></i></div>`;
+const head=(t,b)=>`<h1>${b?'<button class="chip" onclick="go(\'more\')">‹</button>':'<span class="ic">₼</span>'}${t}</h1>`;
+function go(v){V=v;render();scrollTo(0,0)}
+function render(){document.documentElement.dataset.theme=S.set.th==='auto'?'':S.set.th;if(S.set.th==='auto')document.documentElement.removeAttribute('data-theme');
+$('#app').innerHTML=({home:vHome,tx:vTx,bud:vBud,acc:vAcc,more:vMore,debt:vDebt,goal:vGoal,rep:vRep,rem:vRem,set:vSet})[V]();
+const g=['home','tx','bud','acc'].includes(V)?V:'more';
+$('#nv').innerHTML=[['home','🏠','Əsas'],['tx','🧾','Əməliyyat'],['bud','🎯','Büdcə'],['acc','🏦','Hesablar'],['more','☰','Daha çox']].map(x=>`<button class="${g==x[0]?'on':''}" onclick="go('${x[0]}')"><b>${x[1]}</b>${x[2]}</button>`).join('');if(V==='tx')lt()}
+/* ---- Əsas ---- */
+function vHome(){const k=curK(),a=tm(k),i=sm(a,'in'),e=sm(a,'ex'),d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);const ws=D(d);
+const w=S.tx.filter(t=>t.ty==='ex'&&t.d>=ws).reduce((s,t)=>s+t.a,0),u=upc(30).slice(0,6),n3=upc(3);
+return head('Pulum')+n3.map(x=>`<div class="al bad">🔔 ${E(x.n)} — ${dl(x.d)}${x.a?' · '+M(x.a):''}</div>`).join('')+warns().map(x=>`<div class="al ${x.p>=1?'bad':''}">⚠️ ${x.c}: limitin ${Math.round(x.p*100)}%-i</div>`).join('')+
+`<div class="c hero"><div class="mu">${NM[+k.slice(5)-1]} — qalıq</div><div class="big ${i-e<0?'ex':''}">${M(i-e)}</div><div class="g3"><div>Gəlir<b class="in">${M(i)}</b></div><div>Xərc<b class="ex">${M(e)}</b></div><div>Bu həftə xərc<b>${M(w)}</b></div></div></div>
+<div class="c"><h2>Yaxınlaşan ödənişlər</h2>${u.length?u.map(x=>`<div class="r"><div>${E(x.n)}<div class="mu">${D(x.d)}</div></div><div style="text-align:right"><b>${x.a?M(x.a):''}</b><div class="mu">${dl(x.d)}</div></div></div>`).join(''):'<p class="mu">30 gün ərzində ödəniş yoxdur. Təkrarlanan əməliyyat, kredit və ya xatırlatma əlavə edin.</p>'}</div>
+<div class="c"><h2>Son əməliyyatlar</h2>${S.tx.slice(-4).reverse().map(trow).join('')||'<p class="mu">Hələ əməliyyat yoxdur. “+ Xərc” düyməsinə toxunun.</p>'}</div>`}
+const CI={'Yemək':'🍽️','Nəqliyyat':'🚌','Əyləncə':'🎬','Kommunal':'💡','Kredit':'🏦','Abunə':'📱','Bələdiyyə':'🏛️','Sağlamlıq':'💊','Alış-veriş':'🛍️','Digər':'✨','Maaş':'💼','Bonus':'🎁','Digər gəlir':'💰','Köçürmə':'⇄'};
+const trow=t=>`<div class="r" onclick="td('${t.id}')"><div style="display:flex;gap:10px;align-items:center"><span class="ci">${CI[t.c]||'💠'}</span><div><b>${E(t.c)}</b><div class="mu">${t.d} · ${E(t.nt||acn(t.ac))}</div></div></div><b class="${t.ty}">${t.ty==='in'?'+':t.ty==='ex'?'−':''}${M(t.a)}</b></div>`;
+/* ---- Əməliyyat formu ---- */
+function txForm(ty){ftype=ty;const cs=ty==='in'?IC:EC;if(!cs.includes(fc))fc=cs[0];
+sheet(`<div class="chips">${[['ex','Xərc'],['in','Gəlir'],['tr','Köçürmə']].map(x=>`<button class="chip ${ty===x[0]?'on':''}" onclick="txForm('${x[0]}')">${x[1]}</button>`).join('')}</div>
+<input id="fa" inputmode="decimal" placeholder="0,00 ₼" style="font-size:26px;font-weight:700" onkeydown="if(event.key=='Enter')sv()">
+${ty!=='tr'?`<div class="chips" id="cc">${cs.map((c,i)=>`<button class="chip ${c===fc?'on':''}" onclick="pc(${i})">${c}</button>`).join('')}</div>`:''}
+<label>Hesab${ty==='tr'?' (haradan)':''}</label>${sel('fac',accO())}${ty==='tr'?'<label>Hesab (hara)</label>'+sel('fto',accO(),S.acc[1]&&S.acc[1].id):''}
+<label>Tarix</label><input id="fd" type="date" value="${D()}"><input id="fn" placeholder="Qeyd (istəyə bağlı)" onkeydown="if(event.key=='Enter')sv()"><button class="btn" onclick="sv()">Yaz</button>`);setTimeout(()=>$('#fa').focus(),60)}
+function pc(i){fc=(ftype==='in'?IC:EC)[i];document.querySelectorAll('#cc .chip').forEach((e,j)=>e.classList.toggle('on',j===i))}
+function sv(){const a=num($('#fa').value);if(a<=0)return toast('Məbləği yazın');const t={ty:ftype,a,c:ftype==='tr'?'Köçürmə':fc,d:$('#fd').value||D(),nt:$('#fn').value.trim(),ac:$('#fac').value};
+if(ftype==='tr'){t.to=$('#fto').value;if(t.to===t.ac)return toast('Hesablar eyni ola bilməz')}addT(t);save();cl();render();if(ftype==='ex')chk(t.c);else toast('Yazıldı ✓')}
+function td(id){const t=S.tx.find(x=>x.id===id);if(!t)return;sheet(`<h2>${E(t.c)} · ${M(t.a)}</h2><p class="mu">${t.d} · ${E(acn(t.ac))}${t.to?' → '+E(acn(t.to)):''}<br>${E(t.nt)}</p><button class="btn d" onclick="dt('${id}')">Sil</button>`)}
+function dt(id){const t=S.tx.find(x=>x.id===id);ap(t,-1);S.tx=S.tx.filter(x=>x.id!==id);save();cl();render()}
+/* ---- Əməliyyatlar ---- */
+function vTx(){return head('Əməliyyatlar')+`<button class="btn" onclick="txForm('ex')" style="margin:0 0 8px">+ Əməliyyat yaz</button><button class="btn s" onclick="recS()" style="margin:0 0 10px">🔁 Təkrarlananlar (${S.rec.length})</button>
+<div class="c"><input placeholder="🔍 Axtarış" value="${E(F.q)}" oninput="F.q=this.value;lt()">${sel('fc2',[['','Bütün kateqoriyalar'],...EC.concat(IC).map(c=>[c,c])],F.c).replace('<select','<select onchange="F.c=this.value;lt()"')}
+<input type="month" value="${F.m}" onchange="F.m=this.value;lt()"><div style="display:flex;gap:6px"><input inputmode="decimal" placeholder="Min ₼" value="${F.lo}" oninput="F.lo=this.value;lt()"><input inputmode="decimal" placeholder="Maks ₼" value="${F.hi}" oninput="F.hi=this.value;lt()"></div></div><div class="c" id="tl"></div>`}
+function lt(){const q=F.q.toLowerCase(),f=S.tx.filter(t=>(!F.c||t.c===F.c)&&(!F.m||t.d.startsWith(F.m))&&(!F.lo||t.a>=num(F.lo))&&(!F.hi||t.a<=num(F.hi))&&(!q||(t.nt+t.c).toLowerCase().includes(q))).sort((x,y)=>y.d.localeCompare(x.d)).slice(0,200);
+$('#tl').innerHTML=f.length?f.map(trow).join(''):'<p class="mu">Əməliyyat tapılmadı</p>'}
+function recS(){sheet(`<h2>Təkrarlanan əməliyyatlar</h2>${S.rec.map(r=>`<div class="r"><div>${E(r.t)}<div class="mu">Hər ayın ${r.day}-i · ${r.ty==='in'?'gəlir':'xərc'}</div></div><div><b>${M(r.a)}</b> <button class="chip" onclick="rd('${r.id}')">✕</button></div></div>`).join('')||'<p class="mu">Yoxdur</p>'}
+<h2 style="margin-top:14px">Yenisi</h2>${sel('rty',[['in','Gəlir (maaş, bonus)'],['ex','Xərc (abunə, kommunal)']],'ex')}<input id="rt" placeholder="Ad (məs. İnternet)"><input id="ra" inputmode="decimal" placeholder="Məbləğ ₼"><label>Ayın neçəsində</label><input id="rdd" type="number" min="1" max="31" value="1">
+<label>Kateqoriya</label>${sel('rc',EC.concat(IC).map(c=>[c,c]),'Abunə')}<label>Hesab</label>${sel('rac',accO())}<button class="btn" onclick="ra_()">Əlavə et</button>`)}
+function ra_(){const a=num($('#ra').value),t=$('#rt').value.trim();if(!a||!t)return toast('Ad və məbləğ lazımdır');S.rec.push({id:uid(),ty:$('#rty').value,t,a,day:Math.min(31,Math.max(1,+$('#rdd').value||1)),c:$('#rc').value,ac:$('#rac').value,last:shK(curK(),-1)});runRec();cl();render();toast('Əlavə olundu ✓')}
+function rd(id){S.rec=S.rec.filter(r=>r.id!==id);save();recS()}
+/* ---- Büdcə ---- */
+function vBud(){const k=curK(),p=shK(k,-1);return head('Büdcə')+`<p class="mu">Aylıq limit təyin etmək üçün kateqoriyaya toxunun. 80%-də xəbərdarlıq çıxır.</p><div class="c">`+EC.map(c=>{const s=spent(c,k),l=S.bud[c]||0,pv=spent(c,p),df=s-pv;
+return `<div style="padding:8px 0;border-bottom:1px solid var(--ln)" onclick="bs(${EC.indexOf(c)})"><div class="r" style="border:0;padding:0"><b>${CI[c]||''} ${c}</b><span>${M(s)} ${l?'/ '+M(l):''}</span></div>${l?bar(s/l):''}<div class="mu">Keçən ay: ${M(pv)} ${pv||s?`· <span class="${df>0?'ex':'in'}">${df>0?'↑':'↓'} ${M(Math.abs(df))}</span>`:''}</div></div>`}).join('')+'</div>'}
+function bs(i){const c=EC[i];sheet(`<h2>${c} — aylıq limit</h2><input id="bl" inputmode="decimal" placeholder="Limit ₼" value="${S.bud[c]||''}"><button class="btn" onclick="S.bud['${c}']=num($('#bl').value);save();cl();render()">Saxla</button>`)}
+/* ---- Hesablar ---- */
+function vAcc(){return head('Hesablar')+`<div class="c"><div class="mu">Xalis sərvət (aktivlər − borclar)</div><div class="big ${net()<0?'ex':''}">${M(net())}</div><div class="mu">Hesablar + mənə borclu olanlar − borclarım − kreditlər${S.set.usd?` · ≈ ${(net()/S.set.usd).toFixed(0)} $`:''}</div></div>
+<div class="c">${S.acc.map(a=>`<div class="r" onclick="as_('${a.id}')"><b>${E(a.n)}</b><span>${a.b.toFixed(2).replace('.',',')} ${a.c==='USD'?'$':'₼'}${a.c==='USD'?` <span class="mu">(${M(a.b*S.set.usd)})</span>`:''}</span></div>`).join('')}</div><button class="btn" onclick="as_()">+ Hesab əlavə et</button><button class="btn s" onclick="txForm('tr')">⇄ Hesablar arası köçürmə</button>`}
+function as_(id){const a=S.acc.find(x=>x.id===id)||{n:'',c:'AZN',b:0};sheet(`<h2>${id?'Hesab':'Yeni hesab'}</h2><input id="an" placeholder="Ad (Nağd, Kart, Bank…)" value="${E(a.n)}">${sel('ac_',[['AZN','AZN ₼'],['USD','USD $']],a.c)}<label>Qalıq</label><input id="ab" inputmode="decimal" value="${a.b}"><button class="btn" onclick="asv('${id||''}')">Saxla</button>${id?`<button class="btn d" onclick="S.acc=S.acc.filter(x=>x.id!=='${id}');save();cl();render()">Sil</button>`:''}`)}
+function asv(id){const n=$('#an').value.trim();if(!n)return;const a=S.acc.find(x=>x.id===id);if(a){a.n=n;a.c=$('#ac_').value;a.b=num($('#ab').value)}else S.acc.push({id:uid(),n,c:$('#ac_').value,b:num($('#ab').value)});save();cl();render()}
+/* ---- Daha çox ---- */
+function vMore(){return head('Daha çox')+`<div class="menu">${[['debt','🤝','Borclar və kreditlər'],['goal','🏁','Məqsədlər'],['rep','📊','Hesabatlar'],['rem','🔔','Xatırlatmalar'],['set','⚙️','Parametrlər']].map(x=>`<button onclick="go('${x[0]}')"><b>${x[1]}</b>${x[2]}</button>`).join('')}</div>`}
+/* ---- Borclar ---- */
+const mleft=e=>{const n=new Date(),d=pd(e);return Math.max(0,(d.getFullYear()-n.getFullYear())*12+d.getMonth()-n.getMonth())};
+function vDebt(){const L=(dir,t)=>`<div class="c"><h2>${t}</h2>${S.debt.filter(d=>d.dir===dir).map(d=>`<div class="r" onclick="dbs('${d.id}')"><div>${E(d.w)}<div class="mu">${d.due?'Son tarix: '+d.due:''}</div></div><b>${M(d.a)}</b></div>`).join('')||'<p class="mu">Yoxdur</p>'}</div>`;
+return head('Borclar və kreditlər',1)+L('owe','Mən borcluyam')+L('due','Mənə borcludurlar')+`<button class="btn s" onclick="dba()" style="margin:0 0 12px">+ Borc əlavə et</button><div class="c"><h2>Kreditlər</h2>${S.loan.map(l=>`<div style="padding:8px 0;border-bottom:1px solid var(--ln)" onclick="ls('${l.id}')"><div class="r" style="border:0;padding:0"><b>${E(l.n)}</b><span>Qalıq ${M(l.b)}</span></div><div class="mu">Aylıq ${M(l.m)} · hər ayın ${l.day}-i · bitmə ${l.end} (${mleft(l.end)} ay qalıb)</div></div>`).join('')||'<p class="mu">Yoxdur</p>'}</div><button class="btn" onclick="la()">+ Kredit əlavə et</button>`}
+function dba(){sheet(`<h2>Yeni borc</h2>${sel('dd',[['owe','Mən borcluyam'],['due','Mənə borcludur']])}<input id="dw" placeholder="Kim"><input id="da" inputmode="decimal" placeholder="Məbləğ ₼"><label>Son tarix (istəyə bağlı)</label><input id="dt_" type="date"><button class="btn" onclick="dbv()">Saxla</button>`)}
+function dbv(){const a=num($('#da').value),w=$('#dw').value.trim();if(!a||!w)return;S.debt.push({id:uid(),dir:$('#dd').value,w,a,due:$('#dt_').value});save();cl();render()}
+function dbs(id){const d=S.debt.find(x=>x.id===id);sheet(`<h2>${E(d.w)} · ${M(d.a)}</h2><button class="btn" onclick="S.debt=S.debt.filter(x=>x.id!=='${id}');save();cl();render()">Ödənildi / qaytarıldı (sil)</button>`)}
+function la(){sheet(`<h2>Yeni kredit</h2><input id="ln" placeholder="Ad (bank)"><input id="lm" inputmode="decimal" placeholder="Aylıq ödəniş ₼"><input id="lb" inputmode="decimal" placeholder="Qalıq borc ₼"><label>Ödəniş günü</label><input id="ld" type="number" min="1" max="31" value="1"><label>Bitmə tarixi</label><input id="le" type="date"><button class="btn" onclick="lv()">Saxla</button>`)}
+function lv(){const n=$('#ln').value.trim(),m=num($('#lm').value),b=num($('#lb').value),e=$('#le').value;if(!n||!m||!e)return toast('Ad, aylıq ödəniş və tarix lazımdır');S.loan.push({id:uid(),n,m,b,day:Math.min(31,Math.max(1,+$('#ld').value||1)),end:e});save();cl();render()}
+function ls(id){const l=S.loan.find(x=>x.id===id);sheet(`<h2>${E(l.n)}</h2><p class="mu">Qalıq ${M(l.b)} · aylıq ${M(l.m)}</p><label>Hansı hesabdan</label>${sel('lac',accO())}<button class="btn" onclick="lp('${id}')">Bu ayın ödənişini et</button><button class="btn d" onclick="S.loan=S.loan.filter(x=>x.id!=='${id}');save();cl();render()">Sil</button>`)}
+function lp(id){const l=S.loan.find(x=>x.id===id);l.b=Math.max(0,l.b-l.m);addT({ty:'ex',a:l.m,c:'Kredit',d:D(),nt:l.n,ac:$('#lac').value});save();cl();render();toast('Ödəniş yazıldı ✓')}
+/* ---- Məqsədlər ---- */
+function vGoal(){return head('Məqsədlər',1)+(S.goal.map(g=>{const p=g.s/g.t,m=Math.max(1,mleft(g.d)),need=Math.max(0,(g.t-g.s)/m);return `<div class="c" onclick="gs('${g.id}')"><div class="r" style="border:0;padding:0"><b>${E(g.n)}</b><span>${Math.round(p*100)}%</span></div><div class="bar"><i style="width:${Math.min(100,p*100)}%"></i></div><div class="mu">${M(g.s)} / ${M(g.t)} · ${g.d}</div><div style="margin-top:4px">Hər ay ayır: <b>${M(need)}</b></div></div>`}).join('')||'<p class="mu">Məqsəd yoxdur: ehtiyat fondu, tətil, biznes planı…</p>')+'<button class="btn" onclick="ga()">+ Məqsəd əlavə et</button>'}
+function ga(){sheet(`<h2>Yeni məqsəd</h2><input id="gn" placeholder="Ad (Ehtiyat fondu, Tətil…)"><input id="gt" inputmode="decimal" placeholder="Hədəf məbləğ ₼"><input id="gv" inputmode="decimal" placeholder="Artıq yığılan ₼"><label>Hədəf tarix</label><input id="gd" type="date"><button class="btn" onclick="gv_()">Saxla</button>`)}
+function gv_(){const n=$('#gn').value.trim(),t=num($('#gt').value),d=$('#gd').value;if(!n||!t||!d)return toast('Ad, məbləğ və tarix lazımdır');S.goal.push({id:uid(),n,t,s:num($('#gv').value),d});save();cl();render()}
+function gs(id){const g=S.goal.find(x=>x.id===id);sheet(`<h2>${E(g.n)}</h2><input id="gx" inputmode="decimal" placeholder="Əlavə olunan məbləğ ₼"><button class="btn" onclick="g.s+=num($('#gx').value);save();cl();render()">Yığıma əlavə et</button><button class="btn d" onclick="S.goal=S.goal.filter(x=>x.id!=='${id}');save();cl();render()">Sil</button>`.replace(/g\.s\+=/,'S.goal.find(x=>x.id===\''+id+'\').s+='))}
+/* ---- Hesabat ---- */
+function vRep(){const k=curK(),mk=R.m||k,ks=[];for(let i=5;i>=0;i--)ks.push(shK(k,-i));const d=ks.map(x=>{const a=tm(x);return[x,sm(a,'in'),sm(a,'ex')]}),mx=Math.max(1,...d.flatMap(x=>[x[1],x[2]]));
+const cats=EC.map(c=>[c,spent(c,mk)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),tot=cats.reduce((s,x)=>s+x[1],0)||1;
+const r3=d.slice(3).reduce((s,x)=>s+x[2],0)/3,p3=d.slice(0,3).reduce((s,x)=>s+x[2],0)/3,y=k.slice(0,4),ya=S.tx.filter(t=>t.d.startsWith(y));
+return head('Hesabatlar',1)+`<div class="c"><h2>Son 6 ay: <span class="in">gəlir</span> / <span class="ex">xərc</span></h2><svg viewBox="0 0 320 145" width="100%">${d.map((x,i)=>{const X=8+i*52,h1=x[1]/mx*100,h2=x[2]/mx*100;return `<rect x="${X}" y="${112-h1}" width="20" height="${h1}" rx="3" style="fill:var(--ok)"/><rect x="${X+22}" y="${112-h2}" width="20" height="${h2}" rx="3" style="fill:var(--bd)"/><text x="${X+21}" y="130" text-anchor="middle" font-size="10" style="fill:var(--mu)">${NM[+x[0].slice(5)-1].slice(0,3)}</text>`}).join('')}</svg>
+<p>Xərc tendensiyası: ${p3?(r3>p3?`<b class="ex">artır ↑</b> (son 3 ay orta ${M(r3)}, əvvəl ${M(p3)})`:`<b class="in">azalır ↓</b> (son 3 ay orta ${M(r3)}, əvvəl ${M(p3)})`):'<span class="mu">kifayət qədər məlumat yoxdur</span>'}</p></div>
+<div class="c"><h2>Ən çox xərclənən kateqoriyalar</h2><input type="month" value="${mk}" onchange="R.m=this.value;render()">${cats.map(c=>`<div style="margin-top:8px"><div class="r" style="border:0;padding:0"><span>${c[0]}</span><b>${M(c[1])} · ${Math.round(c[1]/tot*100)}%</b></div><div class="bar"><i style="width:${c[1]/tot*100}%"></i></div></div>`).join('')||'<p class="mu">Bu ay xərc yoxdur</p>'}</div>
+<div class="c"><h2>${y}-il (illik)</h2><div class="r"><span>Gəlir</span><b class="in">${M(sm(ya,'in'))}</b></div><div class="r"><span>Xərc</span><b class="ex">${M(sm(ya,'ex'))}</b></div></div>
+<button class="btn s" onclick="csv()">📄 Excel (CSV) – kopyala / paylaş</button><button class="btn s" onclick="try{print()}catch(e){toast('Çap bu mühitdə açılmadı')}">🖨️ PDF kimi çap et</button>`}
+function csv(){const t='Tarix;Növ;Kateqoriya;Məbləğ;Hesab;Qeyd\n'+S.tx.slice().sort((a,b)=>a.d.localeCompare(b.d)).map(t=>[t.d,t.ty==='in'?'Gəlir':t.ty==='ex'?'Xərc':'Köçürmə',t.c,t.a.toFixed(2),acn(t.ac),(t.nt||'').replace(/;/g,',')].join(';')).join('\n');
+sheet(`<h2>CSV</h2><textarea id="cv" rows="8" readonly>${E(t)}</textarea><button class="btn" onclick="cp('cv')">Kopyala</button><button class="btn s" onclick="shr()">Paylaş</button><p class="mu">Kopyalayıb Excel-ə və ya qeydlərə yapışdırın; .csv faylı kimi saxlayın.</p>`)}
+function cp(id){const e=$('#'+id);e.select();try{navigator.clipboard.writeText(e.value).then(()=>toast('Kopyalandı ✓'),()=>{document.execCommand('copy');toast('Kopyalandı ✓')})}catch(x){document.execCommand('copy');toast('Kopyalandı ✓')}}
+function shr(){const v=$('#cv').value;try{navigator.share({title:'Pulum',text:v}).catch(()=>{})}catch(e){toast('Paylaşma dəstəklənmir; kopyalayın')}}
+/* ---- Xatırlatmalar ---- */
+function vRem(){return head('Xatırlatmalar',1)+`<div class="c">${S.rem.map(r=>`<div class="r"><div>${E(r.t)}<div class="mu">${r.d} · ${r.rp==='m'?'hər ay':'bir dəfə'}</div></div><div>${r.a?M(r.a):''} <button class="chip" onclick="S.rem=S.rem.filter(x=>x.id!=='${r.id}');save();render()">✕</button></div></div>`).join('')||'<p class="mu">Yoxdur. Kommunal, abunə yenilənməsi və s. əlavə edin.</p>'}</div><button class="btn" onclick="rma()">+ Xatırlatma</button><p class="mu">Xatırlatmalar tətbiqi açanda və Əsas səhifədə 3 gün qalmış göstərilir.</p>`}
+function rma(){sheet(`<h2>Yeni xatırlatma</h2><input id="mt" placeholder="Nə (İşıq pulu, abunə yenilənməsi…)"><input id="ma" inputmode="decimal" placeholder="Məbləğ ₼ (istəyə bağlı)"><label>Tarix</label><input id="md" type="date" value="${D()}">${sel('mr',[['o','Bir dəfə'],['m','Hər ay']])}<button class="btn" onclick="rmv()">Saxla</button>`)}
+function rmv(){const t=$('#mt').value.trim();if(!t||!$('#md').value)return;S.rem.push({id:uid(),t,a:num($('#ma').value),d:$('#md').value,rp:$('#mr').value});save();cl();render()}
+/* ---- Parametrlər / təhlükəsizlik ---- */
+function vSet(){return head('Parametrlər',1)+`<div class="c"><label>Görünüş</label>${sel('st',[['auto','Avtomatik'],['light','Açıq'],['dark','Tünd']],S.set.th).replace('<select','<select onchange="S.set.th=this.value;save();render()"')}<label>Valyuta: AZN · USD məzənnəsi (1 $ = ? ₼)</label><input inputmode="decimal" value="${S.set.usd}" onchange="S.set.usd=num(this.value)||1.7;save()"></div>
+<div class="c"><h2>Giriş</h2>${S.set.pin?'<button class="btn d" onclick="pr()">PIN-i sil</button>':'<input id="np" type="password" inputmode="numeric" maxlength="6" placeholder="4–6 rəqəmli PIN"><button class="btn" onclick="ps()">PIN təyin et</button>'}<p class="mu">PIN tətbiqin girişini bağlayır. Barmaq izi bu versiyada yoxdur.</p></div>
+<div class="c"><h2>Şifrələnmiş ehtiyat nüsxə</h2><button class="btn s" onclick="bk()">Ehtiyat nüsxə yarat</button><button class="btn s" onclick="rs()">Bərpa et</button></div><button class="btn d" onclick="if(confirm('Bütün məlumat silinsin?')){S=def();save();render()}">Bütün məlumatı sil</button>`}
+const b64=u=>{let s='';u.forEach(x=>s+=String.fromCharCode(x));return btoa(s)},ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function hp(p){return b64(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('pulum'+p))))}
+async function ps(){const p=$('#np').value;if(!/^\d{4,6}$/.test(p))return toast('4–6 rəqəm yazın');S.set.pin=await hp(p);save();render();toast('PIN təyin olundu ✓')}
+function pr(){S.set.pin=null;save();render()}
+async function ul(){if(await hp($('#lp').value)===S.set.pin){$('#lk').style.display='none';$('#lp').value=''}else toast('PIN yanlışdır')}
+async function ky(p,s){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:150000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+function bk(){sheet(`<h2>Ehtiyat nüsxə</h2><input id="bp" type="password" placeholder="Şifrə (unutmayın!)"><button class="btn" onclick="bk2()">Şifrələ</button><textarea id="bo" rows="6" readonly style="display:none"></textarea><button class="btn s" id="bc" style="display:none" onclick="cp('bo')">Kopyala</button>`)}
+async function bk2(){const p=$('#bp').value;if(p.length<4)return toast('Şifrə ən az 4 simvol');try{const s=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await ky(p,s),new TextEncoder().encode(JSON.stringify(S))));$('#bo').value=b64(new Uint8Array([...s,...iv,...c]));$('#bo').style.display=$('#bc').style.display='block'}catch(e){toast('Şifrələmə dəstəklənmir')}}
+function rs(){sheet(`<h2>Bərpa</h2><textarea id="ri" rows="5" placeholder="Ehtiyat nüsxəni bura yapışdırın"></textarea><input id="rp" type="password" placeholder="Şifrə"><button class="btn" onclick="rs2()">Bərpa et</button><p class="mu">Cari məlumat əvəz olunacaq.</p>`)}
+async function rs2(){try{const u=ub($('#ri').value.trim()),d=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(16,28)},await ky($('#rp').value,u.slice(0,16)),u.slice(28));S=JSON.parse(new TextDecoder().decode(d));save();cl();render();toast('Bərpa olundu ✓')}catch(e){toast('Şifrə və ya mətn yanlışdır')}}
+try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')}catch(e){}
+load();runRec();render();if(S.set.pin)$('#lk').style.display='flex';
+</script></body></html>
